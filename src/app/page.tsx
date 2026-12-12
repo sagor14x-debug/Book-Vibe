@@ -1,11 +1,12 @@
-import React from 'react';
 
-const page = () => {
+import Banner from "@/components/shared/homepage/Banner";
+
+const Home = () => {
   return (
     <div>
-      Home Page
+      <Banner />
     </div>
   );
 };
 
-export default page;
+export default Home;
