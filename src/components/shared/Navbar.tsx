@@ -61,7 +61,8 @@ import logo from "@/assets/book.ico";
 
 const Navbar = () => {
   return (
-    <div className="navbar bg-base-100 shadow-sm px-4 lg:px-10 bg-yellow-300">
+    <nav className="bg-base-100 shadow-sm">
+      <div className="navbar px-4 lg:px-10 bg-yellow-300 container mx-auto">
 
       {/* Navbar Start */}
       <div className="navbar-start">
@@ -160,6 +161,7 @@ const Navbar = () => {
 
       </div>
     </div>
+    </nav>
   );
 };
 
