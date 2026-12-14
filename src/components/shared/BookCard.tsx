@@ -1,7 +1,11 @@
+import { IBook } from '@/types/books.type';
 import Image from 'next/image';
 import React from 'react';
 
-const BookCard = ({book} ) => {
+interface IBookCardProps {
+  book: IBook;
+}
+const BookCard = ({book}: IBookCardProps ) => {
     return (
          <div
            

@@ -1,6 +1,7 @@
 
 import React from "react";
 import BookCard from "../BookCard";
+import { IBook } from "@/types/books.type";
 
 const getBooks = async () => {
   const res = await fetch("http://localhost:3000/booksData.json");
@@ -37,8 +38,8 @@ const Books = async () => {
       {/* Books Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-     {booksData.map((book: any) => (
-  <BookCard key={book.bookId} book={book} />
+     {booksData.map((book: IBook, ind: number) => (
+  <BookCard key={ind} book={book} />
 ))}
       </div>
     </section>
