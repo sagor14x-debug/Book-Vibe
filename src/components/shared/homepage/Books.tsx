@@ -38,7 +38,7 @@ const Books = async () => {
       {/* Books Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-     {booksData.map((book: IBook, ind: number) => (
+     {booksData.slice(0,6).map((book: IBook, ind: number) => (
   <BookCard key={ind} book={book} />
 ))}
       </div>

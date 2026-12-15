@@ -1,5 +1,6 @@
 import { IBook } from '@/types/books.type';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 interface IBookCardProps {
@@ -92,9 +93,11 @@ const BookCard = ({book}: IBookCardProps ) => {
               </div>
 
               {/* Details Button */}
+             <Link href={`/books/${book.bookId}`}>
               <button className="w-full mt-5 bg-gray-900 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition-colors duration-300">
                 View Details →
               </button>
+             </Link>
 
             </div>
           </div>
