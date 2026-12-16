@@ -6,13 +6,11 @@ import Link from "next/link";
 
 const Navbar = () => {
   return (
-    <nav className="bg-base-100 shadow-sm">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-base-100 shadow-md">
       <div className="navbar container mx-auto px-4 lg:px-10 bg-yellow-300">
 
         {/* Navbar Start */}
         <div className="navbar-start">
-
-          {/* Mobile Dropdown */}
           <div className="dropdown">
             <div
               tabIndex={0}
@@ -37,20 +35,12 @@ const Navbar = () => {
 
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow"
             >
-              <li>
-                <Link href="/">Home</Link>
-              </li>
-              <li>
-                <Link href="/books">Books</Link>
-              </li>
-              <li>
-                <Link href="/services">Services</Link>
-              </li>
-              <li>
-                <Link href="/contact">Contact</Link>
-              </li>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/books">Books</Link></li>
+              <li><Link href="/services">Services</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
 
@@ -71,18 +61,9 @@ const Navbar = () => {
         {/* Navbar Center */}
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/books">Books</Link>
-            </li>
-            {/* <li>
-              <Link href="/services">Services</Link>
-            </li>
-            <li>
-              <Link href="/contact">Contact</Link>
-            </li> */}
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/books">Books</Link></li>
+            <li><Link href="/listed-books">Listed Books</Link></li>
           </ul>
         </div>
 
@@ -97,7 +78,6 @@ const Navbar = () => {
               value="dark"
             />
 
-            {/* Sun Icon */}
             <svg
               className="swap-off h-6 w-6 fill-current"
               xmlns="http://www.w3.org/2000/svg"
@@ -106,7 +86,6 @@ const Navbar = () => {
               <path d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" />
             </svg>
 
-            {/* Moon Icon */}
             <svg
               className="swap-on h-6 w-6 fill-current"
               xmlns="http://www.w3.org/2000/svg"

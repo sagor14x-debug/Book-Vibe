@@ -1,8 +1,8 @@
 
 import { IBook } from "@/types/books.type";
 import Image from "next/image";
-import React from "react";
 import { notFound } from "next/navigation";
+import ReadButton from "@/components/bookDetails/ReadButton";
 
 interface IBookDetailsPageProps {
   params: Promise<{
@@ -20,13 +20,15 @@ const getBooks = async (): Promise<IBook[]> => {
   return res.json();
 };
 
-const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
+const BookDetailsPage = async ({
+  params,
+}: IBookDetailsPageProps) => {
   const { id } = await params;
 
   const booksData = await getBooks();
 
   const book = booksData.find(
-    (book: IBook) => String(book.bookId) === String(id)
+    (book) => String(book.bookId) === id
   );
 
   if (!book) {
@@ -35,7 +37,6 @@ const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
 
   return (
     <div className="container mx-auto px-4 py-10">
-
       <div className="card lg:card-side bg-base-100 shadow-xl border border-base-300 overflow-hidden rounded-2xl">
 
         {/* Book Image */}
@@ -88,15 +89,22 @@ const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
 
           {/* Book Details */}
           <div className="grid grid-cols-2 gap-5">
-
             <div>
-              <p className="text-sm text-base-content/50">Total Pages</p>
-              <p className="font-bold text-lg">{book.totalPages} Pages</p>
+              <p className="text-sm text-base-content/50">
+                Total Pages
+              </p>
+              <p className="font-bold text-lg">
+                {book.totalPages} Pages
+              </p>
             </div>
 
             <div>
-              <p className="text-sm text-base-content/50">Publisher</p>
-              <p className="font-bold text-lg">{book.publisher}</p>
+              <p className="text-sm text-base-content/50">
+                Publisher
+              </p>
+              <p className="font-bold text-lg">
+                {book.publisher}
+              </p>
             </div>
 
             <div>
@@ -109,10 +117,13 @@ const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
             </div>
 
             <div>
-              <p className="text-sm text-base-content/50">Category</p>
-              <p className="font-bold text-lg">{book.category}</p>
+              <p className="text-sm text-base-content/50">
+                Category
+              </p>
+              <p className="font-bold text-lg">
+                {book.category}
+              </p>
             </div>
-
           </div>
 
           <div className="divider"></div>
@@ -146,9 +157,7 @@ const BookDetailsPage = async ({ params }: IBookDetailsPageProps) => {
 
           {/* Action Buttons */}
           <div className="card-actions mt-6 flex flex-wrap gap-3">
-            <button className="btn btn-primary px-8">
-              Read Book
-            </button>
+            <ReadButton book = {book}/>
 
             <button className="btn btn-outline btn-primary px-8">
               Add to Wishlist

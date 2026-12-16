@@ -5,7 +5,7 @@ import bannerImg from "@/assets/hero_img.jpg";
 
 const Banner = () => {
   return (
-    <section className="px-4 py-10 md:py-16">
+    <section className="px-4 py-10 md:py-26">
       <div className="container mx-auto">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-100 px-6 py-12 md:px-14 md:py-16 lg:px-20">
 
