@@ -1,21 +1,49 @@
 
 "use client";
-import React, { createContext, ReactNode, useState } from 'react';
 
-export const BooksContext = createContext ({});
+import React, {
+  createContext,
+  ReactNode,
+  useState,
+  Dispatch,
+  SetStateAction,
+} from "react";
 
-const BooksProvider = ({children}: {children: ReactNode}) => {
-    const [readBooks, setReadBooks] = useState ([]);
-    const [wishList, setWishList] = useState ([]);
+import { IBook } from "@/types/books.type";
 
-    const sharedData = {
-        readBooks,
-        setReadBooks,
-        wishList, 
-        setWishList,
-    };
+// Context Type
+interface IBooksContext {
+  readBooks: IBook[];
+  setReadBooks: Dispatch<SetStateAction<IBook[]>>;
+  wishList: IBook[];
+  setWishList: Dispatch<SetStateAction<IBook[]>>;
+}
 
-    return <BooksContext.Provider value={sharedData}>{children}</BooksContext.Provider>
+// Create Context
+export const BooksContext = createContext<IBooksContext>({
+  readBooks: [],
+  setReadBooks: () => {},
+  wishList: [],
+  setWishList: () => {},
+});
+
+// Provider
+const BooksProvider = ({ children }: { children: ReactNode }) => {
+  const [readBooks, setReadBooks] = useState<IBook[]>([]);
+  const [wishList, setWishList] = useState<IBook[]>([]);
+
+  const sharedData: IBooksContext = {
+    readBooks,
+    setReadBooks,
+    wishList,
+    setWishList,
+  };
+
+  return (
+    <BooksContext.Provider value={sharedData}>
+      {children}
+    </BooksContext.Provider>
+  );
 };
 
 export default BooksProvider;

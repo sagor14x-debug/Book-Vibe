@@ -3,6 +3,7 @@ import { IBook } from "@/types/books.type";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import ReadButton from "@/components/bookDetails/ReadButton";
+import WishListButton from "@/components/bookDetails/WishListButton";
 
 interface IBookDetailsPageProps {
   params: Promise<{
@@ -158,10 +159,8 @@ const BookDetailsPage = async ({
           {/* Action Buttons */}
           <div className="card-actions mt-6 flex flex-wrap gap-3">
             <ReadButton book = {book}/>
+            <WishListButton book = {book}/>
 
-            <button className="btn btn-outline btn-primary px-8">
-              Add to Wishlist
-            </button>
           </div>
 
         </div>
