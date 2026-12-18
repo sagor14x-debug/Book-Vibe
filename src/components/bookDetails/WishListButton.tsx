@@ -6,11 +6,20 @@ import { IBook } from "@/types/books.type";
 import React, { useContext } from "react";
 
 const WishListButton = ({ book }: { book: IBook }) => {
-  const { wishList, setWishList } = useContext(BooksContext);
+  const context = useContext(BooksContext);
+
+  if (!context) {
+    throw new Error(
+      "WishListButton must be used within BooksProvider"
+    );
+  }
+
+  const { wishList, setWishList } = context;
 
   const handleAddToWishList = () => {
+    // Check if book already exists
     const isAlreadyAdded = wishList.some(
-      (wishBook) => wishBook.bookId === book.bookId
+      (wishBook: IBook) => wishBook.bookId === book.bookId
     );
 
     if (isAlreadyAdded) {
@@ -18,6 +27,7 @@ const WishListButton = ({ book }: { book: IBook }) => {
       return;
     }
 
+    // Add book to Wishlist
     setWishList([...wishList, book]);
 
     alert(`"${book.bookName}" added to your wishlist!`);

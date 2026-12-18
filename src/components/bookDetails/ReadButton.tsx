@@ -1,24 +1,34 @@
 
-
-
 "use client";
 
 import { BooksContext } from "@/context/BooksContext";
 import { IBook } from "@/types/books.type";
 import React, { useContext } from "react";
 
-const ReadButton = ({book} : {book: IBook} ) => {
+const ReadButton = ({ book }: { book: IBook }) => {
+  const context = useContext(BooksContext);
 
-const booksProvider = useContext(BooksContext);
-const {readBooks, setReadBooks} = useContext(BooksContext);
-console.log("booksProvider", booksProvider); 
+  if (!context) {
+    throw new Error("ReadButton must be used within BooksProvider");
+  }
+
+  const { readBooks, setReadBooks } = context;
 
   const handleReadBook = () => {
-    // alert("Enjoy reading your book!");
-    console.log("read book button triggered", book);
+    // Check if book already exists
+    const isAlreadyAdded = readBooks.some(
+      (item: IBook) => item.bookId === book.bookId
+    );
 
-    setReadBooks ([...readBooks, book]);
-    alert(`You have read "${book.bookName}"`);
+    if (isAlreadyAdded) {
+      alert("This book is already in your Read Books list!");
+      return;
+    }
+
+    // Add book to Read Books
+    setReadBooks([...readBooks, book]);
+
+    alert(`You have added "${book.bookName}" to your Read Books list!`);
   };
 
   return (
