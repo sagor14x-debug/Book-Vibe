@@ -4,6 +4,7 @@
 import { BooksContext } from "@/context/BooksContext";
 import { IBook } from "@/types/books.type";
 import React, { useContext } from "react";
+import { toast } from "react-toastify";
 
 const WishListButton = ({ book }: { book: IBook }) => {
   const context = useContext(BooksContext);
@@ -30,7 +31,7 @@ const WishListButton = ({ book }: { book: IBook }) => {
     // Add book to Wishlist
     setWishList([...wishList, book]);
 
-    alert(`"${book.bookName}" added to your wishlist!`);
+    toast.success(`"${book.bookName}" added to your wishlist!`);
   };
 
   return (

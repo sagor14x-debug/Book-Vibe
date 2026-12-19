@@ -7,7 +7,7 @@ import Link from "next/link";
 const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-base-100 shadow-md">
-      <div className="navbar container mx-auto px-4 lg:px-10 bg-yellow-300">
+      <div className="navbar container mx-auto px-4 lg:px-10">
 
         {/* Navbar Start */}
         <div className="navbar-start">
@@ -39,8 +39,7 @@ const Navbar = () => {
             >
               <li><Link href="/">Home</Link></li>
               <li><Link href="/books">Books</Link></li>
-              <li><Link href="/services">Services</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/listed-books">Listed Books</Link></li>
             </ul>
           </div>
 

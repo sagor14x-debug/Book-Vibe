@@ -16,13 +16,7 @@ const ListedBooks = () => {
 
   const { readBooks, wishList } = context;
 
-  const BookCard = ({
-    book,
-    index,
-  }: {
-    book: IBook;
-    index: number;
-  }) => {
+  const BookCard = ({ book }: { book: IBook }) => {
     return (
       <div className="card bg-base-100 border border-base-300 shadow-sm hover:shadow-lg transition-shadow">
         <figure className="bg-base-200 p-5">
@@ -97,6 +91,7 @@ const ListedBooks = () => {
           <p className="text-base-content/70">
             Total Read Books
           </p>
+
           <h2 className="text-3xl font-bold mt-2">
             {readBooks.length}
           </h2>
@@ -106,6 +101,7 @@ const ListedBooks = () => {
           <p className="text-base-content/70">
             Total Wishlist Books
           </p>
+
           <h2 className="text-3xl font-bold mt-2">
             {wishList.length}
           </h2>
@@ -113,71 +109,69 @@ const ListedBooks = () => {
 
       </div>
 
-      {/* Read Books Section */}
-      <section className="mb-16">
+      {/* Tabs */}
+      <div className="tabs tabs-lift">
 
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold">
-            Read Books
-          </h2>
+        {/* Read Books Tab */}
+        <input
+          type="radio"
+          name="listed_books_tabs"
+          className="tab"
+          aria-label={`Read Books (${readBooks.length})`}
+          defaultChecked
+        />
 
-          <span className="badge badge-primary badge-lg">
-            {readBooks.length} Books
-          </span>
+        <div className="tab-content bg-base-100 border-base-300 p-4 md:p-6">
+
+          {readBooks.length === 0 ? (
+            <div className="text-center py-12 bg-base-200 rounded-xl">
+              <p className="text-base-content/60">
+                You haven't added any read books yet.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {readBooks.map((book: IBook) => (
+                <BookCard
+                  key={book.bookId}
+                  book={book}
+                />
+              ))}
+            </div>
+          )}
+
         </div>
 
-        {readBooks.length === 0 ? (
-          <div className="text-center py-12 bg-base-200 rounded-xl">
-            <p className="text-base-content/60">
-              You haven't added any read books yet.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {readBooks.map((book: IBook, index: number) => (
-              <BookCard
-                key={book.bookId}
-                book={book}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
+        {/* Wishlist Tab */}
+        <input
+          type="radio"
+          name="listed_books_tabs"
+          className="tab"
+          aria-label={`Wishlist Books (${wishList.length})`}
+        />
 
-      </section>
+        <div className="tab-content bg-base-100 border-base-300 p-4 md:p-6">
 
-      {/* Wishlist Section */}
-      <section>
+          {wishList.length === 0 ? (
+            <div className="text-center py-12 bg-base-200 rounded-xl">
+              <p className="text-base-content/60">
+                Your wishlist is empty.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {wishList.map((book: IBook) => (
+                <BookCard
+                  key={book.bookId}
+                  book={book}
+                />
+              ))}
+            </div>
+          )}
 
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold">
-            My Wishlist
-          </h2>
-
-          <span className="badge badge-secondary badge-lg">
-            {wishList.length} Books
-          </span>
         </div>
 
-        {wishList.length === 0 ? (
-          <div className="text-center py-12 bg-base-200 rounded-xl">
-            <p className="text-base-content/60">
-              Your wishlist is empty.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {wishList.map((book: IBook, index: number) => (
-              <BookCard
-                key={book.bookId}
-                book={book}
-                index={index}
-              />
-            ))}
-          </div>
-        )}
-
-      </section>
+      </div>
 
     </div>
   );

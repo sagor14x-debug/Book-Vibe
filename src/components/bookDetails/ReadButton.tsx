@@ -4,6 +4,7 @@
 import { BooksContext } from "@/context/BooksContext";
 import { IBook } from "@/types/books.type";
 import React, { useContext } from "react";
+import { toast } from "react-toastify";
 
 const ReadButton = ({ book }: { book: IBook }) => {
   const context = useContext(BooksContext);
@@ -28,7 +29,7 @@ const ReadButton = ({ book }: { book: IBook }) => {
     // Add book to Read Books
     setReadBooks([...readBooks, book]);
 
-    alert(`You have added "${book.bookName}" to your Read Books list!`);
+    toast.success(`You have added "${book.bookName}" to your Read Books list!`);
   };
 
   return (
