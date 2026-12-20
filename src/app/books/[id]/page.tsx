@@ -37,7 +37,8 @@ const BookDetailsPage = async ({
   }
 
   return (
-    <div className="container mx-auto px-4 py-10">
+    <div className="container mx-auto px-4 pt-28 pb-10">
+
       <div className="card lg:card-side bg-base-100 shadow-xl border border-base-300 overflow-hidden rounded-2xl">
 
         {/* Book Image */}
@@ -158,9 +159,8 @@ const BookDetailsPage = async ({
 
           {/* Action Buttons */}
           <div className="card-actions mt-6 flex flex-wrap gap-3">
-            <ReadButton book = {book}/>
-            <WishListButton book = {book}/>
-
+            <ReadButton book={book} />
+            <WishListButton book={book} />
           </div>
 
         </div>

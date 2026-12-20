@@ -17,7 +17,7 @@ const Books = async () => {
   const booksData = await getBooks();
 
   return (
-    <section className="container mx-auto my-20 px-4">
+    <section className="container mx-auto mt-28 mb-20 px-4">
 
       {/* Section Heading */}
       <div className="text-center mb-12">
@@ -37,11 +37,11 @@ const Books = async () => {
 
       {/* Books Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-
-     {booksData.slice(0,6).map((book: IBook, ind: number) => (
-  <BookCard key={ind} book={book} />
-))}
+        {booksData.slice(0, 6).map((book: IBook) => (
+          <BookCard key={book.bookId} book={book} />
+        ))}
       </div>
+
     </section>
   );
 };
