@@ -34,6 +34,7 @@ const Banner = () => {
                 Find your next great read and make every page count.
               </p>
 
+              {/* Buttons */}
               <div className="flex flex-wrap items-center justify-center gap-4 md:justify-start">
 
                 <Link
@@ -44,28 +45,39 @@ const Banner = () => {
                   <span>→</span>
                 </Link>
 
-                <Link
-                  href="/about"
+                {/* Learn More - No Action */}
+                <button
+                  type="button"
                   className="btn btn-outline border-slate-300 px-7 text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
                 >
                   Learn More
-                </Link>
+                </button>
 
               </div>
 
               {/* Small Info */}
               <div className="flex items-center justify-center gap-6 pt-4 md:justify-start">
+
                 <div>
-                  <h3 className="text-2xl font-bold text-slate-900">1000+</h3>
-                  <p className="text-sm text-slate-500">Books Available</p>
+                  <h3 className="text-2xl font-bold text-slate-900">
+                    1000+
+                  </h3>
+                  <p className="text-sm text-slate-500">
+                    Books Available
+                  </p>
                 </div>
 
                 <div className="h-10 w-px bg-slate-300" />
 
                 <div>
-                  <h3 className="text-2xl font-bold text-slate-900">500+</h3>
-                  <p className="text-sm text-slate-500">Happy Readers</p>
+                  <h3 className="text-2xl font-bold text-slate-900">
+                    500+
+                  </h3>
+                  <p className="text-sm text-slate-500">
+                    Happy Readers
+                  </p>
                 </div>
+
               </div>
             </div>
 
@@ -75,6 +87,7 @@ const Banner = () => {
               <div className="absolute inset-5 rounded-full bg-emerald-300/30 blur-3xl" />
 
               <div className="relative rounded-3xl border border-white/70 bg-white/50 p-4 shadow-2xl shadow-emerald-900/10 backdrop-blur-sm">
+
                 <Image
                   src={bannerImg}
                   alt="Explore our book collection"
@@ -83,19 +96,23 @@ const Banner = () => {
                   priority
                   className="h-auto w-full rounded-2xl object-cover"
                 />
+
               </div>
 
               {/* Floating Badge */}
               <div className="absolute -bottom-5 -left-4 rounded-2xl border border-white bg-white px-5 py-3 shadow-xl md:-left-8">
+
                 <p className="text-sm font-semibold text-slate-800">
                   Read More, Grow More
                 </p>
+
                 <p className="text-xs text-emerald-600">
                   Your journey starts here
                 </p>
-              </div>
 
+              </div>
             </div>
+
           </div>
         </div>
       </div>
