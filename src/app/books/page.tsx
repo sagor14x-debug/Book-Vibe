@@ -18,7 +18,7 @@ const Books = async () => {
   const booksData = await getBooks();
 
   return (
-    <section className="container mx-auto my-20 px-4">
+    <section className="container mx-auto my-20 px-4 pt-22">
 
       {/* Section Heading */}
       <div className="text-center mb-12">
@@ -31,7 +31,7 @@ const Books = async () => {
           <span className="text-blue-600">Book</span>
         </h2>
 
-        <p className="text-gray-500 mt-3">
+        <p className="text-gray-500 mt-3 my-16">
           Explore our collection of amazing books and stories.
         </p>
       </div>
