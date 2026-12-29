@@ -12,7 +12,7 @@ interface IBookDetailsPageProps {
 }
 
 const getBooks = async (): Promise<IBook[]> => {
-  const res = await fetch("http://localhost:3000/booksData.json");
+  const res = await fetch("https://book-vibe-alpha.vercel.app/booksData.json");
 
   if (!res.ok) {
     throw new Error("Failed to fetch books");
