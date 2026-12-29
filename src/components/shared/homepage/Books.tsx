@@ -8,7 +8,9 @@ const getBooks = async (): Promise<IBook[]> => {
     const res = await fetch(
       "https://book-vibe-alpha.vercel.app/booksData.json",
       {
-        cache: "no-store",
+        next: {
+          revalidate: 3600,
+        },
       }
     );
 
